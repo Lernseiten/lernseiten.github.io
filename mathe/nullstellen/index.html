@@ -98,9 +98,9 @@ sup{font-size:.62em;line-height:0;vertical-align:.62em}sub{font-size:.62em;line-
 <script>
 {
 const $=i=>document.getElementById(i);
-// Reihenfolge der Lösungen = Reihenfolge am Gerät (von der Lehrkraft zu prüfen)
-const AUF=[{k:[1,-9,23,-15],x:[1,3,5],f:'f(x) = x³ − 9x² + 23x − 15',g:'x³ − 9x² + 23x − 15 = 0'},
-           {k:[1,0,-7,6],x:[1,2,-3],f:'f(x) = x³ − 7x + 6',g:'x³ − 7x + 6 = 0'}];
+// Reihenfolge der Lösungen = Reihenfolge am Gerät (beide Übungen am Gerät geprüft, 24.12.2026)
+const AUF=[{k:[1,-9,23,-15],x:[1,5,3],f:'f(x) = x³ − 9x² + 23x − 15',g:'x³ − 9x² + 23x − 15 = 0'},
+           {k:[1,0,-7,6],x:[-3,2,1],f:'f(x) = x³ − 7x + 6',g:'x³ − 7x + 6 = 0'}];
 const POT=['x³','x²','x',''],BU='abcd',SUB='₁₂₃',z=n=>String(n).replace('-','−');
 
 // ---- Tastenfeld: [Taste, Beschriftung, gelb (SHIFT), rot (ALPHA), blau] ----
@@ -153,7 +153,7 @@ function bauen(a){
     for(const c of String(Math.abs(n))){e+=c;add(c,3,wo,editor(w.slice(),i,e))}
     w[i]=n;add('=',3,`Bestätigen Sie ${BU[i]} = ${z(n)}.`,editor(w.slice(),Math.min(i+1,3)));
   });
-  a.x.forEach((x,i)=>add('=',4,i?'Weiter zur nächsten Lösung.':'Alle Zahlen stehen richtig. Lassen Sie rechnen.',st('',i===2?'▲':i?'▼▲':'▼')+`ax³+bx²+cx+d=0\nx${SUB[i]}=<span class="un"><span></span><span>${z(x)}</span></span>`));
+  a.x.forEach((x,i)=>add('=',4,i?'Weiter zur nächsten Lösung. Das Gerät sortiert nicht nach der Größe.':'Alle Zahlen stehen richtig. Lassen Sie rechnen.',st('',i===2?'▲':i?'▼▲':'▼')+`ax³+bx²+cx+d=0\nx${SUB[i]}=<span class="un"><span></span><span>${z(x)}</span></span>`));
   return S;
 }
 
